@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrowthAudit - Get More Leads & Clients</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=League+Spartan:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #c1ff72;
+            --dark-gray: #18181b;
+            --text-gray: #5f5e5e;
+            --light-gray: #f4f4f5;
+            --border-gray: #e4e4e7;
+            --light-bg: #fafafa;
+            --white: #ffffff;
+            --success-green: #4a7600;
+            --dark-text: #1a1c1c;
+            --transition: all 0.3s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark-gray);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(6px);
+            border-bottom: 1px solid #f4f4f5;
+            z-index: 1000;
+            padding: 1rem 2rem;
+        }
+
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'League Spartan', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--dark-gray);
+            letter-spacing: -1px;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 400;
+            transition: color var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--dark-gray);
+        }
+
+        .btn-header {
+            background-color: var(--primary-green);
+            color: var(--dark-text);
+            padding: 0.5rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .btn-header:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(193, 255, 114, 0.2);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            margin-top: 73px;
+            padding: 6rem 2rem;
+            max-width: 1280px;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(193, 255, 114, 0.2);
+            color: var(--success-green);
+            padding: 0.25rem 1rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 1.2px;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-family: 'League Spartan', sans-serif;
+            font-size: clamp(2.5rem, 10vw, 4rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+            letter-spacing: -1.28px;
+            color: var(--dark-gray);
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            color: var(--text-gray);
+            max-width: 576px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+
+        .cta-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-green);
+            color: var(--dark-gray);
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            font-size: 1.125rem;
+            transition: var(--transition);
+            box-shadow: 0px 10px 15px -3px rgba(193, 255, 114, 0.2), 0px 4px 6px -4px rgba(193, 255, 114, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0px 15px 20px -3px rgba(193, 255, 114, 0.3);
+        }
+
+        .social-proof {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            padding: 1rem;
+            background: transparent;
+        }
+
+        .avatars {
+            display: flex;
+            align-items: center;
+            gap: -0.5rem;
+        }
+
+        .avatar {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            border: 2px solid white;
+            margin-left: -0.5rem;
+        }
+
+        .avatar:first-child {
+            margin-left: 0;
+        }
+
+        .proof-text {
+            color: var(--text-gray);
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+
+        /* ===== ACHIEVEMENTS SECTION ===== */
+        .achievements {
+            background-color: var(--light-bg);
+            border-top: 1px solid var(--border-gray);
+            border-bottom: 1px solid var(--border-gray);
+            padding: 4rem 2rem;
+        }
+
+        .achievements-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-family: 'League Spartan', sans-serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--dark-gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 1.2px;
+            color: var(--text-gray);
+            text-transform: uppercase;
+        }
+
+        .testimonial-card {
+            background-color: white;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            padding: 3rem;
+            box-shadow: 0px 20px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--dark-gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            font-size: 1.125rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .author-avatar {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            background: #e4e4e7;
+        }
+
+        .author-info h4 {
+            font-weight: 700;
+            color: var(--dark-gray);
+            margin-bottom: 0.25rem;
+        }
+
+        .author-info p {
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: -0.6px;
+            color: #71717a;
+            text-transform: uppercase;
+        }
+
+        /* ===== FORM SECTION ===== */
+        .form-section {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .form-header h2 {
+            font-family: 'League Spartan', sans-serif;
+            font-size: clamp(2rem, 8vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--dark-text);
+        }
+
+        .form-header p {
+            color: var(--text-gray);
+            font-size: 1rem;
+            max-width: 576px;
+            margin: 0 auto;
+        }
+
+        .form-container {
+            background-color: white;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            padding: 2.5rem;
+            max-width: 672px;
+            margin: 0 auto;
+            box-shadow: 0px 20px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group.grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-group.grid-2 > .form-group {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 1.2px;
+            color: #52525b;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="url"] {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--border-gray);
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: var(--dark-gray);
+            background-color: white;
+            transition: var(--transition);
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="url"]:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            box-shadow: 0 0 0 3px rgba(193, 255, 114, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: var(--primary-green);
+            color: var(--dark-gray);
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            font-size: 1.125rem;
+            transition: var(--transition);
+            margin-top: 1.5rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(193, 255, 114, 0.2);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.75rem;
+            color: #a1a1aa;
+        }
+
+        .success-message {
+            display: none;
+            background-color: #d1fae5;
+            color: #065f46;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== TESTIMONIALS SECTION ===== */
+        .testimonials {
+            background-color: var(--light-bg);
+            padding: 6rem 2rem;
+        }
+
+        .testimonials-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .testimonials h2 {
+            font-family: 'League Spartan', sans-serif;
+            font-size: clamp(2rem, 8vw, 3rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 4rem;
+            color: var(--dark-text);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testi-card {
+            background-color: white;
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0px 20px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .stars {
+            display: flex;
+            gap: 0.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .star {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: #fbbf24;
+        }
+
+        /* ===== FEATURES SECTION ===== */
+        .features {
+            background-color: var(--primary-green);
+            padding: 5rem 2rem;
+            border-radius: 24px;
+            margin: 3rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .features::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .features-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .features-content h2 {
+            font-family: 'League Spartan', sans-serif;
+            font-size: clamp(1.8rem, 7vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--dark-gray);
+            line-height: 1.2;
+        }
+
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .feature-check {
+            width: 1.5rem;
+            height: 1.5rem;
+            background-color: var(--dark-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+        }
+
+        .feature-check::after {
+            content: '✓';
+            color: var(--primary-green);
+            font-weight: 700;
+        }
+
+        .feature-text {
+            color: var(--dark-gray);
+            font-weight: 500;
+            font-size: 1.125rem;
+            line-height: 1.6;
+        }
+
+        .btn-features {
+            background-color: var(--dark-gray);
+            color: white;
+            padding: 1.25rem 2.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            font-size: 1.125rem;
+            margin-top: 2rem;
+            transition: var(--transition);
+        }
+
+        .btn-features:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .features-image {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 350px;
+        }
+
+        .features-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* ===== FAQ SECTION ===== */
+        .faq {
+            background-color: white;
+            padding: 6rem 2rem;
+        }
+
+        .faq-container {
+            max-width: 768px;
+            margin: 0 auto;
+        }
+
+        .faq h2 {
+            font-family: 'League Spartan', sans-serif;
+            font-size: clamp(2rem, 8vw, 3rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 4rem;
+            color: var(--dark-text);
+        }
+
+        .faq-item {
+            border: 1px solid var(--border-gray);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            background-color: var(--light-bg);
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            font-weight: 700;
+            color: var(--dark-gray);
+        }
+
+        .faq-question:hover {
+            background-color: #f0f0f0;
+        }
+
+        .faq-toggle {
+            display: inline-block;
+            width: 12px;
+            height: 7.4px;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-gray);
+            color: var(--text-gray);
+            background-color: white;
+            line-height: 1.6;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        /* ===== FINAL CTA SECTION ===== */
+        .final-cta {
+            background-color: var(--light-bg);
+            padding: 6rem 2rem;
+            border-top: 1px solid var(--border-gray);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            bottom: -96px;
+            left: -96px;
+            width: 384px;
+            height: 384px;
+            background: rgba(193, 255, 114, 0.1);
+            border-radius: 50%;
+            filter: blur(32px);
+        }
+
+        .final-cta::after {
+            content: '';
+            position: absolute;
+            top: -96px;
+            right: -96px;
+            width: 384px;
+            height: 384px;
+            background: rgba(236, 236, 236, 0.2);
+            border-radius: 50%;
+            filter: blur(32px);
+        }
+
+        .final-cta-content {
+            max-width: 896px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-badge {
+            display: inline-block;
+            background-color: #fef2f2;
+            color: #dc2626;
+            padding: 0.25rem 1rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 1.2px;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .cta-badge::before {
+            content: '●';
+            margin-right: 0.5rem;
+        }
+
+        .final-cta-content h2 {
+            font-family: 'League Spartan', sans-serif;
+            font-size: clamp(2rem, 10vw, 4rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+            letter-spacing: -1.28px;
+            color: var(--dark-gray);
+        }
+
+        .final-cta-content p {
+            color: var(--text-gray);
+            font-size: 1.125rem;
+            max-width: 672px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+
+        .btn-final {
+            background-color: var(--primary-green);
+            color: var(--dark-gray);
+            padding: 1.5rem 3rem;
+            border-radius: 12px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: var(--transition);
+            box-shadow: 0px 25px 50px -12px rgba(193, 255, 114, 0.3);
+        }
+
+        .btn-final:hover {
+            transform: translateY(-3px);
+            box-shadow: 0px 30px 60px -12px rgba(193, 255, 114, 0.4);
+        }
+
+        .final-quote {
+            margin-top: 1.5rem;
+            color: #a1a1aa;
+            font-style: italic;
+            font-size: 1rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: var(--light-bg);
+            border-top: 1px solid var(--border-gray);
+            padding: 4rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .footer-brand h3 {
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: var(--dark-gray);
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-gray);
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-copyright {
+            color: #a1a1aa;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        .footer-links {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(150px, 1fr));
+            gap: 4rem;
+        }
+
+        .footer-section h4 {
+            font-weight: 700;
+            font-size: 0.75rem;
+            letter-spacing: 1.2px;
+            color: var(--dark-gray);
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            display: block;
+            color: #71717a;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            margin-bottom: 1rem;
+            transition: color var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--dark-gray);
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            header {
+                padding: 0.75rem 1rem;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .btn-header {
+                padding: 0.5rem 1rem;
+                font-size: 0.875rem;
+            }
+
+            .hero {
+                padding: 4rem 1rem 3rem;
+                margin-top: 60px;
+            }
+
+            .hero h1 {
+                font-size: clamp(1.75rem, 5vw, 2.5rem);
+                margin-bottom: 1.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn-primary {
+                width: 100%;
+            }
+
+            .social-proof {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .achievements {
+                padding: 3rem 1rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .form-container {
+                padding: 1.5rem;
+            }
+
+            .form-group.grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .features-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .features-image {
+                min-height: 250px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-links {
+                grid-template-columns: repeat(1, 1fr);
+                gap: 2rem;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .faq-question {
+                padding: 1rem;
+                font-size: 0.95rem;
+            }
+
+            .final-cta-content h2 {
+                font-size: clamp(1.5rem, 6vw, 2.5rem);
+            }
+
+            .final-cta-content p {
+                font-size: 1rem;
+            }
+
+            .btn-final {
+                padding: 1rem 2rem;
+                font-size: 1.125rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1rem;
+            }
+
+            .hero {
+                padding: 2rem 1rem 2rem;
+                margin-top: 50px;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+                line-height: 1.3;
+                margin-bottom: 1rem;
+            }
+
+            .hero p {
+                font-size: 0.9rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .badge {
+                font-size: 0.65rem;
+                padding: 0.2rem 0.8rem;
+            }
+
+            .stat-number {
+                font-size: 1.5rem;
+            }
+
+            .form-container {
+                padding: 1rem;
+            }
+
+            label {
+                font-size: 0.7rem;
+            }
+
+            input[type="text"],
+            input[type="email"],
+            input[type="tel"],
+            input[type="url"] {
+                padding: 0.75rem;
+                font-size: 0.95rem;
+            }
+
+            .submit-btn {
+                font-size: 1rem;
+                padding: 0.75rem;
+            }
+
+            .features-content h2 {
+                font-size: 1.5rem;
+            }
+
+            .feature-item {
+                gap: 0.75rem;
+            }
+
+            .feature-text {
+                font-size: 1rem;
+            }
+
+            .final-cta-content h2 {
+                font-size: 1.75rem;
+                margin-bottom: 1rem;
+            }
+
+            .faq {
+                padding: 3rem 1rem;
+            }
+
+            .footer-container {
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo">GrowthAudit</div>
+            <nav>
+                <a href="#services">Services</a>
+                <a href="#methodology">Methodology</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="#faq">FAQs</a>
+            </nav>
+            <button class="btn-header" onclick="document.getElementById('form').scrollIntoView({behavior: 'smooth'})">Get Free Audit</button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <span class="badge">Performance Focused</span>
+        <h1>Get More Leads & Clients Without Wasting Time or Money</h1>
+        <p>We help businesses fix what's holding their growth back through clinical performance audits and radical strategy adjustments.</p>
+        
+        <div class="cta-container">
+            <div class="cta-buttons">
+                <button class="btn-primary" onclick="document.getElementById('form').scrollIntoView({behavior: 'smooth'})">Get Your Audit for ₹9</button>
+                <div class="social-proof">
+                    <div class="avatars">
+                        <div class="avatar" style="background: #e4e4e7;"></div>
+                        <div class="avatar" style="background: #d4d4d8;"></div>
+                        <div class="avatar" style="background: #a1a1aa;"></div>
+                    </div>
+                    <span class="proof-text">Joined by 100+ Founders</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENTS SECTION -->
+    <section class="achievements">
+        <div class="achievements-container">
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Businesses Helped</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">₹40M+</div>
+                    <div class="stat-label">Revenue Generated</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Client Satisfaction</div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <p class="testimonial-text">"They showed us exactly what was broken in our funnel. Within two weeks of implementing their audit findings, our conversion rate jumped by 40% without spending an extra rupee on ads."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar"></div>
+                    <div class="author-info">
+                        <h4>Rahul M.</h4>
+                        <p>Founder of SaasFlow</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORM SECTION -->
+    <section class="form-section" id="form">
+        <div class="form-header">
+            <h2>Start Your Growth Audit</h2>
+            <p>Stop guessing. Start growing. Claim your ₹9 performance audit today.</p>
+        </div>
+
+        <div class="form-container">
+            <div class="success-message" id="successMessage">
+                ✓ Your information has been submitted successfully! We'll contact you soon.
+            </div>
+            
+            <form id="auditForm">
+                <div class="form-group grid-2">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Work Email</label>
+                    <input type="email" id="email" name="email" placeholder="john@company.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="linkedin">LinkedIn URL</label>
+                    <input type="url" id="linkedin" name="linkedin" placeholder="linkedin.com/in/username">
+                </div>
+
+                <button type="submit" class="submit-btn">Claim My ₹9 Audit</button>
+                <p class="form-footer">Secure payment processing. No hidden fees.</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="testimonials" id="testimonials">
+        <div class="testimonials-container">
+            <h2>Loved by Performance Leaders</h2>
+            
+            <div class="testimonials-grid">
+                <div class="testi-card">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="testimonial-text">"The level of detail in the audit report was staggering. Most agencies charge 50k for what they gave us for ₹9."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"></div>
+                        <div class="author-info">
+                            <h4>Ananya Verma</h4>
+                            <p>CMO, TechEdge</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testi-card">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="testimonial-text">"No fluff, just pure data. They identified exactly why our customer acquisition costs were rising."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"></div>
+                        <div class="author-info">
+                            <h4>Vikram S.</h4>
+                            <p>CEO, GrowthScale</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testi-card">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="testimonial-text">"Best ROI we've ever seen on a consultancy service. Period."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"></div>
+                        <div class="author-info">
+                            <h4>Priya K.</h4>
+                            <p>Product Lead, Finly</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features" id="services">
+        <div class="features-container">
+            <div class="features-content">
+                <h2>What You Get in Your ₹9 Audit</h2>
+                
+                <div class="features-list">
+                    <div class="feature-item">
+                        <div class="feature-check"></div>
+                        <div class="feature-text">Full funnel analysis and friction point mapping.</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-check"></div>
+                        <div class="feature-text">Competitor benchmarking and gap identification.</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-check"></div>
+                        <div class="feature-text">3 immediately actionable growth hacks for your niche.</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-check"></div>
+                        <div class="feature-text">Detailed roadmap for the next 90 days.</div>
+                    </div>
+                </div>
+
+                <button class="btn-features">Book My Audit Now</button>
+            </div>
+
+            <div class="features-image">
+                <div style="text-align: center; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: rgba(0, 0, 0, 0.3); font-size: 1rem;">
+                    Premium Audit Dashboard
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq" id="faq">
+        <div class="faq-container">
+            <h2>Common Questions</h2>
+
+            <div class="faq-item active">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Why only ₹9? Is this a scam?</span>
+                    <span class="faq-toggle">▾</span>
+                </div>
+                <div class="faq-answer">
+                    No scam. It's our "low-friction" entry. We know once you see the value we provide in our audit, you'll want to work with us for the long term. This covers our basic administrative processing.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Who is eligible for the audit?</span>
+                    <span class="faq-toggle">▾</span>
+                </div>
+                <div class="faq-answer">
+                    Any business with an online presence and customer acquisition funnel can benefit from our audit. From e-commerce to SaaS, agencies to consultancies.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>How long does the process take?</span>
+                    <span class="faq-toggle">▾</span>
+                </div>
+                <div class="faq-answer">
+                    Typically 5-7 business days from submission. We conduct a thorough analysis and deliver a comprehensive report with recommendations.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What data do I need to provide?</span>
+                    <span class="faq-toggle">▾</span>
+                </div>
+                <div class="faq-answer">
+                    Just your basic information initially. We'll request additional analytics data once you're approved for the audit.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA SECTION -->
+    <section class="final-cta">
+        <div class="final-cta-content">
+            <span class="cta-badge">Limited Slots Available This Week</span>
+            <h2>Ready to Scale to the Next Level?</h2>
+            <p>Don't let another month pass with suboptimal growth. Join 100+ businesses who found their breaking point and fixed it.</p>
+            
+            <button class="btn-final" onclick="document.getElementById('form').scrollIntoView({behavior: 'smooth'})">Get Started for ₹9</button>
+            <p class="final-quote">"The most valuable ₹9 I've ever spent." — Every client ever.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>GrowthAudit</h3>
+                <p>High-performance business scaling through data-driven performance audits and surgical funnel optimizations.</p>
+                <p class="footer-copyright">© 2024 GrowthAudit. High-performance business scaling.</p>
+            </div>
+
+            <div class="footer-links">
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <a href="#contact">Contact</a>
+                    <a href="#linkedin">LinkedIn</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Google Sheets Integration
+        const GOOGLE_SHEETS_ID = '1D59CJGG5soQZ3Y4bNRHlp0Hh-2QxQqZl96XY_aX340k';
+        const SHEET_NAME = 'Sheet1';
+
+        // Google Apps Script Web App URL
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbws7bHRdjgI4vjT4doTYaXRf4pQSYl5a8MAMStgDlNuJIe7geSVui5tLwolcqve_KMM/exec';
+
+        document.getElementById('auditForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const linkedin = document.getElementById('linkedin').value.trim();
+
+            // Validate inputs
+            if (!fullName || !phone || !email) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            try {
+                // For this to work properly, you need Google Apps Script set up
+                // Here's the data structure being sent
+                const data = {
+                    name: fullName,
+                    phone: phone,
+                    email: email,
+                    linkedin: linkedin,
+                    timestamp: new Date().toLocaleString('en-IN', {
+                        timeZone: 'Asia/Kolkata'
+                    })
+                };
+
+                // Method 1: Using Google Apps Script (ENABLED)
+                const response = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    showSuccessMessage();
+                    document.getElementById('auditForm').reset();
+                } else {
+                    alert('Failed to submit. Please try again.');
+                }
+
+                // Backup: Store in localStorage as well
+                let submissions = JSON.parse(localStorage.getItem('auditSubmissions') || '[]');
+                submissions.push(data);
+                localStorage.setItem('auditSubmissions', JSON.stringify(submissions));
+
+            } catch (error) {
+                console.error('Error:', error);
+                alert('An error occurred. Please try again.');
+            }
+        });
+
+        function showSuccessMessage() {
+            const successMsg = document.getElementById('successMessage');
+            successMsg.classList.add('show');
+            setTimeout(() => {
+                successMsg.classList.remove('show');
+            }, 5000);
+        }
+
+        function toggleFAQ(element) {
+            const faqItem = element.parentElement;
+            faqItem.classList.toggle('active');
+        }
+
+        // Smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
